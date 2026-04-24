@@ -37,8 +37,9 @@ func GetCoinBalance(w http.ResponseWriter, r *http.Request) {
  }
 
  var response = api.CoinBalanceResponse{
-	Balance: (*tokenDetails).Coins,
+	Balance: (*tokenDetails).Balance,
 	Code: http.StatusOK,
+	Coins: (*tokenDetails).Coins,
  }
  w.Header().Set("Content-Type", "application/json")
 err =json.NewEncoder(w).Encode(response)
